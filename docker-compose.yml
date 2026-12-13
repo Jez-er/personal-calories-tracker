@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    image: food-tracker:latest
+    container_name: food-tracker
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      TZ: ${TZ:-Europe/Kyiv}
+      DEMO: ${DEMO:-0}
+    volumes:
+      - ./data:/app/data        # база SQLite живе на хості
+      - ./import:/app/import    # сюди кладіть файли для CLI-імпорту
+    restart: unless-stopped
